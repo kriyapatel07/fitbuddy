@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitBuddy — Adaptive Fitness, Nutrition & Recovery OS</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <!-- Toast Notification Banner -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- AUTHENTICATION VIEW -->
+    <section id="auth-view" class="auth-screen hidden">
+      <div class="auth-card glass-card">
+        <div class="brand-row">
+          <div class="brand-badge">FB</div>
+          <div>
+            <h1 class="brand-title">FitBuddy</h1>
+            <p class="brand-sub">Adaptive Training, Recovery, Nutrition & BMI</p>
+          </div>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" placeholder="••••••••" required />
+          </div>
+          <p id="login-error" class="form-error hidden"></p>
+          <button type="submit" class="btn btn-primary btn-full">Sign In to FitBuddy</button>
+
+          <div class="divider"><span>or explore instantly</span></div>
+          <button type="button" id="demo-login-btn" class="btn btn-secondary btn-full">
+            Launch Demo Athlete (3 Weeks Seeded Data)
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form hidden">
+          <div class="grid-2">
+            <div class="field">
+              <label for="reg-name">Full Name</label>
+              <input id="reg-name" type="text" placeholder="Riya Sharma" required />
+            </div>
+            <div class="field">
+              <label for="reg-age">Age</label>
+              <input id="reg-age" type="number" min="14" max="90" value="21" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="reg-email">Email</label>
+            <input id="reg-email" type="email" placeholder="riya@college.edu" required />
+          </div>
+          <div class="field">
+            <label for="reg-password">Password (min 6 chars)</label>
+            <input id="reg-password" type="password" minlength="6" placeholder="Create password" required />
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="reg-sex">Sex</label>
+              <select id="reg-sex">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reg-height">Height (cm)</label>
+              <input id="reg-height" type="number" min="100" max="230" value="172" required />
+            </div>
+            <div class="field">
+              <label for="reg-weight">Weight (kg)</label>
+              <input id="reg-weight" type="number" step="0.1" min="30" max="250" value="68" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="reg-goal">Primary Goal</label>
+              <select id="reg-goal">
+                <option value="recomposition">Body Recomposition</option>
+                <option value="muscle_gain">Build Muscle</option>
+                <option value="fat_loss">Fat Loss</option>
+                <option value="endurance">Athletic Endurance</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reg-equipment">Default Equipment</label>
+              <select id="reg-equipment">
+                <option value="gym">Full Gym</option>
+                <option value="dumbbells">Dumbbells + Home</option>
+                <option value="kettlebell">Kettlebell + Home</option>
+                <option value="bodyweight">Bodyweight Only</option>
+              </select>
+            </div>
+          </div>
+          <p id="register-error" class="form-error hidden"></p>
+          <button type="submit" class="btn btn-primary btn-full">Create FitBuddy Account</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MAIN APPLICATION SHELL -->
+    <div id="app-shell" class="app-shell hidden">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand-row compact">
+            <div class="brand-badge">FB</div>
+            <div>
+              <div class="brand-title-sm">FitBuddy</div>
+              <div class="brand-tag">Performance OS</div>
+            </div>
+          </div>
+
+          <nav class="nav-list" aria-label="Main Navigation">
+            <button class="nav-item active" data-view="dashboard">
+              <span class="nav-icon">⚡</span>
+              <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-view="workouts">
+              <span class="nav-icon">🏋️</span>
+              <span>Adaptive Workouts</span>
+            </button>
+            <button class="nav-item" data-view="exercises">
+              <span class="nav-icon">📚</span>
+              <span>Exercise Library</span>
+            </button>
+            <button class="nav-item" data-view="recovery">
+              <span class="nav-icon">🫀</span>
+              <span>Recovery Map</span>
+            </button>
+            <button class="nav-item" data-view="analytics">
+              <span class="nav-icon">📈</span>
+              <span>Analytics & PRs</span>
+            </button>
+            <button class="nav-item" data-view="nutrition">
+              <span class="nav-icon">🥗</span>
+              <span>Nutrition & Habits</span>
+            </button>
+            <button class="nav-item" data-view="bmi">
+              <span class="nav-icon">⚖️</span>
+              <span>Body & BMI Hub</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div id="sidebar-user-card" class="user-pill">
+            <div class="user-avatar" id="user-avatar-initials">A</div>
+            <div class="user-meta">
+              <div class="user-name" id="sidebar-user-name">Athlete</div>
+              <div class="user-goal" id="sidebar-user-goal">Recomposition</div>
+            </div>
+          </div>
+          <button id="logout-btn" class="btn btn-ghost btn-sm btn-full">Sign Out</button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h2 id="view-heading" class="page-title">Command Center</h2>
+            <p id="view-subheading" class="page-sub">Readiness, daily fuel, and habits synced in real time.</p>
+          </div>
+          <div class="topbar-actions">
+            <button id="resume-live-btn" class="btn btn-accent hidden">Resume Active Workout</button>
+            <button id="quick-generate-btn" class="btn btn-primary">+ Smart Workout</button>
+          </div>
+        </header>
+
+        <!-- Dynamic Views Rendered Here -->
+        <div id="view-dashboard" class="view-panel"></div>
+        <div id="view-workouts" class="view-panel hidden"></div>
+        <div id="view-exercises" class="view-panel hidden"></div>
+        <div id="view-recovery" class="view-panel hidden"></div>
+        <div id="view-analytics" class="view-panel hidden"></div>
+        <div id="view-nutrition" class="view-panel hidden"></div>
+        <div id="view-bmi" class="view-panel hidden"></div>
+      </main>
+    </div>
+
+    <!-- LIVE WORKOUT PLAYER MODAL / OVERLAY -->
+    <div id="live-player-overlay" class="player-overlay hidden" role="dialog" aria-modal="true">
+      <div class="player-shell glass-card" id="live-player-content"></div>
+    </div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

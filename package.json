@@ -1,0 +1,14 @@
+{
+  "name": "fitbuddy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FitBuddy — Full-Stack Adaptive Fitness, Nutrition, Recovery & Habit Tracking Web App (Zero-Dependency Node.js + SQLite)",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  }
+}
